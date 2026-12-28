@@ -1,0 +1,23 @@
+[package]
+name = "remi-bake"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+description = "Parallel source-mesh to UV atlas baking"
+
+[lib]
+name = "remi_bake"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+python = ["dep:pyo3", "dep:numpy", "pyo3/extension-module"]
+
+[dependencies]
+rayon = "1.12"
+pyo3 = { version = "0.27", optional = true }
+numpy = { version = "0.27", optional = true }
+
+[profile.release]
+lto = "thin"
+strip = true

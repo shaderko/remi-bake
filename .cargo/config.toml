@@ -1,0 +1,4 @@
+# Apply to host proc macros as well as native builds. Apple ld 27037
+# misaligns LINKEDIT for some chained-fixup proc macros.
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]

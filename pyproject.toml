@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.8,<2"]
+build-backend = "maturin"
+
+[project]
+name = "remi-bake"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+dynamic = ["version"]
+
+[tool.maturin]
+features = ["python"]
+
+[tool.maturin.target.aarch64-apple-darwin]
+macos-deployment-target = "12.0"
